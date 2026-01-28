@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dinamica – Esercizi e Teoria (Test Politecnico)</title>
+
+  <!-- MathJax config (usa $ e $$) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root{
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --brand:#1f2937;
+      --brand2:#374151;
+      --accent:#2563eb;
+      --ok:#16a34a;
+      --warn:#f97316;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:16px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+
+    header{
+      background:linear-gradient(135deg, var(--brand), #111827);
+      color:white;
+      padding:26px 18px;
+      text-align:center;
+    }
+    header h1{ margin:0 0 6px; font-size:26px; }
+    header p{ margin:0; opacity:.9; }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(55,65,81,.95);
+      backdrop-filter: blur(8px);
+      padding:10px 12px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .tabbtn{
+      border:0;
+      cursor:pointer;
+      padding:10px 16px;
+      border-radius:999px;
+      background:#e5e7eb;
+      color:#111827;
+      font-weight:600;
+      font-size:15px;
+    }
+    .tabbtn.active{
+      background:var(--accent);
+      color:white;
+    }
+
+    main{
+      max-width:1200px;
+      margin:0 auto;
+      padding:26px 16px 60px;
+    }
+
+    section{ display:none; }
+    section.active{ display:block; }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      margin:0 0 18px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){
+      .grid2{ grid-template-columns:1fr; }
+    }
+
+    h2{ margin:0 0 12px; font-size:22px; color:var(--brand); }
+    h3{ margin:14px 0 8px; font-size:17px; color:var(--brand2); }
+    .muted{ color:var(--muted); }
+
+    .pill{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      background:#eef2ff;
+      color:#1e3a8a;
+      font-weight:600;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    .warn{
+      background:#fff7ed;
+      border-left:6px solid var(--warn);
+      padding:12px 12px;
+      border-radius:12px;
+      margin-top:12px;
+    }
+
+    .key{
+      background:#f1f5f9;
+      border:1px solid #e2e8f0;
+      padding:12px;
+      border-radius:12px;
+    }
+    .key ul{ margin:8px 0 0 18px; }
+    .key li{ margin:6px 0; }
+
+    /* ESERCIZI */
+    .ex-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .ex-title{
+      margin:0;
+      font-size:20px;
+      color:var(--brand);
+    }
+
+    .figure{
+      margin:14px 0 8px;
+      padding:12px;
+      border:1px dashed #cbd5e1;
+      border-radius:12px;
+      background:#f8fafc;
+    }
+    .figure img{
+      max-width:100%;
+      height:auto;
+      display:block;
+      border-radius:10px;
+    }
+    .figure figcaption{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .choices{
+      margin:10px 0 0;
+      padding-left:0;
+      list-style:none;
+      display:grid;
+      gap:8px;
+    }
+    .choice{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:12px;
+      padding:10px 12px;
+    }
+
+    details.solution{
+      margin-top:14px;
+      border-radius:14px;
+      border:1px solid #e5e7eb;
+      overflow:hidden;
+      background:#ffffff;
+    }
+    details.solution > summary{
+      cursor:pointer;
+      padding:12px 14px;
+      background:#f3f4f6;
+      font-weight:700;
+      color:#111827;
+      list-style:none;
+    }
+    details.solution > summary::-webkit-details-marker{ display:none; }
+    .sol-body{
+      padding:14px;
+    }
+    .sol-body .steps{
+      margin:10px 0 0 18px;
+    }
+    .sol-body li{ margin:8px 0; }
+    .answer{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      background:#ecfdf5;
+      border:1px solid #bbf7d0;
+      color:#065f46;
+      font-weight:700;
+    }
+
+    /* TIMER */
+    .timerbox{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      background:#ffffff;
+    }
+    .time{
+      font-variant-numeric: tabular-nums;
+      font-weight:900;
+      font-size:18px;
+      min-width:72px;
+      text-align:center;
+      color:#111827;
+    }
+    .tbtn{
+      border:0;
+      cursor:pointer;
+      border-radius:12px;
+      padding:8px 10px;
+      font-weight:700;
+      background:#e5e7eb;
+    }
+    .tbtn.start{ background: #dbeafe; color:#1e3a8a; }
+    .tbtn.pause{ background: #fee2e2; color:#991b1b; }
+    .tbtn.reset{ background: #e5e7eb; color:#111827; }
+    .tbtn:hover{ filter:brightness(.98); }
+
+    .footnote{
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:22px;
+    }
+  </style>
+
+  <script>
+    // TAB
+    function showTab(id){
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".tabbtn").forEach(b => b.classList.remove("active"));
+      document.querySelector(`.tabbtn[data-tab="${id}"]`).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    // TIMER (2 minuti per esercizio)
+    const timers = {}; // exId -> {remaining, interval, running}
+    const DEFAULT_SECONDS = 120;
+
+    function fmt(sec){
+      const m = Math.floor(sec/60);
+      const s = sec % 60;
+      return String(m).padStart(2,'0') + ":" + String(s).padStart(2,'0');
+    }
+
+    function ensureTimer(exId){
+      if(!timers[exId]){
+        timers[exId] = { remaining: DEFAULT_SECONDS, interval:null, running:false };
+      }
+      return timers[exId];
+    }
+
+    function updateTimerUI(exId){
+      const el = document.querySelector(`[data-time="${exId}"]`);
+      if(!el) return;
+      el.textContent = fmt(ensureTimer(exId).remaining);
+    }
+
+    function startTimer(exId){
+      const t = ensureTimer(exId);
+      if(t.running) return;
+      t.running = true;
+
+      t.interval = setInterval(() => {
+        t.remaining -= 1;
+        if(t.remaining <= 0){
+          t.remaining = 0;
+          updateTimerUI(exId);
+          pauseTimer(exId);
+          alert("Tempo scaduto per l'esercizio " + exId + "!");
+          return;
+        }
+        updateTimerUI(exId);
+      }, 1000);
+    }
+
+    function pauseTimer(exId){
+      const t = ensureTimer(exId);
+      if(t.interval) clearInterval(t.interval);
+      t.interval = null;
+      t.running = false;
+    }
+
+    function resetTimer(exId){
+      pauseTimer(exId);
+      const t = ensureTimer(exId);
+      t.remaining = DEFAULT_SECONDS;
+      updateTimerUI(exId);
+    }
+
+    // nasconde automaticamente <figure> se l'immagine non esiste
+    function hideBrokenImage(img){
+      const fig = img.closest("figure");
+      if(fig) fig.style.display = "none";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // inizializza tutti i timer stampando 02:00
+      document.querySelectorAll("[data-ex]").forEach(card => {
+        const exId = card.getAttribute("data-ex");
+        ensureTimer(exId);
+        updateTimerUI(exId);
+      });
+    });
+  </script>
+</head>
+
+<body>
+<header>
+  <h1>Dinamica – Preparazione Test di Ingresso (Politecnico)</h1>
+  <p>Teoria essenziale + esercizi a risposta multipla con timer (2 minuti)</p>
+</header>
+
+<div class="topbar">
+  <button class="tabbtn active" data-tab="teoria" onclick="showTab('teoria')">Scheda 1 – Teoria</button>
+  <button class="tabbtn" data-tab="esercizi" onclick="showTab('esercizi')">Scheda 2 – Esercizi</button>
+</div>
+
+<main>
+
+<section id="teoria" class="active">
+  <div class="card">
+    <div class="pill">Obiettivo</div>
+    <h2>Come risolvere gli esercizi di dinamica (strategia)</h2>
+    <div class="key">
+      <ul>
+        <li><strong>Disegna il diagramma delle forze</strong> (corpo isolato): peso, reazione, attrito, tensione, forza elastica…</li>
+        <li><strong>Scegli assi comodi</strong> (es. lungo/ortogonale al piano inclinato).</li>
+        <li>Scrivi per ogni corpo: $$\sum \vec F = m\vec a$$ (componenti).</li>
+        <li>Nei sistemi collegati: stessa accelerazione (modulo) lungo la fune ideale.</li>
+        <li>Controllo finale: unità di misura, segni, ordini di grandezza.</li>
+      </ul>
+    </div>
+    <div class="warn">
+      ⚠️ Errori tipici: usare “attrito = μN” anche quando è statico non al limite; scambiare azione-reazione sullo stesso corpo; confondere componenti $mg\sin\alpha$ e $mg\cos\alpha$ sul piano inclinato.
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Leggi di Newton</h2>
+      <h3>I principio (inerzia)</h3>
+      $$\sum \vec F = \vec 0 \Rightarrow \vec v = \text{costante}$$
+
+      <h3>II principio</h3>
+      $$\sum \vec F = m\vec a$$
+
+      <h3>III principio</h3>
+      $$\vec F_{A\to B} = -\vec F_{B\to A}$$
+
+      <div class="warn">
+        ⚠️ Azione e reazione sono su <strong>corpi diversi</strong>, quindi non si annullano nel diagramma delle forze di un singolo corpo.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Forze fondamentali</h2>
+      <h3>Peso</h3>
+      $$\vec P = m\vec g$$
+
+      <h3>Elastica (Hooke)</h3>
+      $$\vec F_e = -k\vec x$$
+
+      <h3>Attrito</h3>
+      $$F_{a,\text{din}} = \mu_d N \qquad \text{e} \qquad F_{a,\text{stat}} \le \mu_s N$$
+
+      <div class="warn">
+        ⚠️ L’attrito statico “si adatta”: vale esattamente quanto serve <em>fino</em> al massimo $\mu_s N$.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Piano inclinato</h2>
+      <p>Scomposizione del peso scegliendo assi parallelo/perpendicolare al piano:</p>
+      $$P_{\parallel}=mg\sin\alpha \qquad P_{\perp}=mg\cos\alpha$$
+      <p>Se non c’è attrito: lungo il piano $$ma = mg\sin\alpha \Rightarrow a=g\sin\alpha$$</p>
+    </div>
+
+    <div class="card">
+      <h2>Tensioni e sistemi collegati</h2>
+      <ul>
+        <li>Fune ideale (massa trascurabile, inestensibile): stessa tensione lungo la fune.</li>
+        <li>Due corpi collegati: vincolo → accelerazioni legate (stesso modulo lungo la fune).</li>
+      </ul>
+      <p>Metodo: equazione per ogni massa + vincolo.</p>
+      <div class="warn">
+        ⚠️ Non fare un’unica equazione “globale” se non sei sicuro: meglio 2 equazioni + vincolo.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Moto circolare (richiamo utile per i quiz)</h2>
+    <p>Nel moto circolare uniforme l’accelerazione è centripeta:</p>
+    $$a_c = \frac{v^2}{r} = \omega^2 r$$
+    <p>La forza centripeta richiede anche la massa:</p>
+    $$F_c = m a_c = m\frac{v^2}{r}$$
+    <div class="warn">
+      ⚠️ Se “sparisce” la forza centripeta, il corpo non continua in cerchio: va <strong>tangente</strong> con moto rettilineo uniforme (inerzia).
+    </div>
+  </div>
+
+  <p class="footnote">Scheda teoria pensata per essere rapida da proiettare (pochi concetti, quelli che servono davvero per gli esercizi).</p>
+</section>
+
+<section id="esercizi">
+  <!-- ESERCIZI 1–10 -->
+
+  <div class="card" data-ex="1">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 1</h2>
+      <div class="timerbox">
+        <div class="time" data-time="1">02:00</div>
+        <button class="tbtn start" onclick="startTimer('1')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('1')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('1')">Reset</button>
+      </div>
+    </div>
+
+    <p>Due casse di massa $m_1=4\,kg$ e $m_2=20\,kg$ sono appoggiate su un piano liscio. Alla massa $m_1$ è applicata la forza $F=12\,N$ (vedi figura). Quanto vale la forza $F_{12}$ che la massa $m_1$ esercita sulla massa $m_2$?</p>
+
+    <figure class="figure">
+      <img src="es1.png" alt="Figura esercizio 1" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es1.png</strong> nella stessa cartella dell’HTML.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">(a) $F_{12}=10\,N$</li>
+      <li class="choice">(b) $F_{12}=4\,N$</li>
+      <li class="choice">(c) $F_{12}=2\,N$</li>
+      <li class="choice">(d) $F_{12}=72\,N$</li>
+      <li class="choice">(e) $F_{12}=12\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Le due masse si muovono insieme perché il piano è liscio: massa totale $m_1+m_2=24\,kg$.</li>
+          <li>Accelerazione comune: $$a=\frac{F}{m_1+m_2}=\frac{12}{24}=0.5\ \text{m/s}^2$$</li>
+          <li>La forza di contatto che accelera $m_2$ vale: $$F_{12}=m_2 a = 20\cdot 0.5=10\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (a) $10\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="2">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 2</h2>
+      <div class="timerbox">
+        <div class="time" data-time="2">02:00</div>
+        <button class="tbtn start" onclick="startTimer('2')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('2')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('2')">Reset</button>
+      </div>
+    </div>
+
+    <p>In base al primo principio della dinamica, se vengono meno le forze che determinano il moto circolare uniforme di un corpo, questo:</p>
+
+    <ul class="choices">
+      <li class="choice">A) permane nel suo stato di moto circolare uniforme</li>
+      <li class="choice">B) rallenta il suo moto sino a fermarsi</li>
+      <li class="choice">C) cambia il tipo di moto da circolare uniforme a rettilineo uniforme</li>
+      <li class="choice">D) assume un moto rettilineo uniformemente accelerato</li>
+      <li class="choice">E) assume un moto uniformemente accelerato</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Il moto circolare uniforme richiede una forza risultante verso il centro (forza centripeta).</li>
+          <li>Se “vengono meno” le forze, la risultante diventa $\sum \vec F=0$.</li>
+          <li>Per il primo principio: velocità costante in modulo e direzione → moto rettilineo uniforme lungo la tangente nel punto.</li>
+        </ol>
+        <div class="answer">Risposta: C</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="3">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 3</h2>
+      <div class="timerbox">
+        <div class="time" data-time="3">02:00</div>
+        <button class="tbtn start" onclick="startTimer('3')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('3')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('3')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo di massa $10\,kg$, inizialmente fermo, si sposta di $10\,m$ con accelerazione costante in un tempo pari a $10\,s$. Qual è l’intensità della forza agente su di esso?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) $0.1\,N$</li>
+      <li class="choice">(B) $0.2\,N$</li>
+      <li class="choice">(C) $2\,N$</li>
+      <li class="choice">(D) $4\,N$</li>
+      <li class="choice">(E) $1\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Legge oraria con $v_0=0$: $$s=\tfrac12 a t^2$$</li>
+          <li>Quindi $$a=\frac{2s}{t^2}=\frac{2\cdot 10}{10^2}=0.2\ \text{m/s}^2$$</li>
+          <li>Forza: $$F=ma=10\cdot 0.2=2\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (C) $2\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="4">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 4</h2>
+      <div class="timerbox">
+        <div class="time" data-time="4">02:00</div>
+        <button class="tbtn start" onclick="startTimer('4')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('4')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('4')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un secchio di massa $M$ viene calato dall’alto usando una fune sottoposta ad una tensione di modulo $T$. L’accelerazione del secchio ha modulo $a$ ed è rivolta verso il basso. Quale delle seguenti relazioni è corretta?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) $T=-M(g+a)$</li>
+      <li class="choice">(B) $T=M(g+a)$</li>
+      <li class="choice">(C) $Mg+T+Ma=0$</li>
+      <li class="choice">(D) $T=-M(g-a)$</li>
+      <li class="choice">(E) $T=M(g-a)$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Scelgo verso positivo verso l’alto. Allora l’accelerazione è $-a$.</li>
+          <li>Forze: tensione verso l’alto $T$, peso verso il basso $Mg$.</li>
+          <li>II Newton: $$T - Mg = M(-a) \Rightarrow T = M(g-a)$$</li>
+        </ol>
+        <div class="answer">Risposta: (E) $T=M(g-a)$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="5">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 5</h2>
+      <div class="timerbox">
+        <div class="time" data-time="5">02:00</div>
+        <button class="tbtn start" onclick="startTimer('5')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('5')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('5')">Reset</button>
+      </div>
+    </div>
+
+    <p>Quale carico bisogna applicare all’estremo B del tratto verticale della fune AOB, di massa trascurabile, per mantenere in equilibrio il carico A scorrevole senza attrito su un piano inclinato di $\pi/6$ sull’orizzontale, avente massa di $1\,kg$?</p>
+
+    <figure class="figure">
+      <img src="es5.png" alt="Figura esercizio 5" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es5.png</strong> nella stessa cartella dell’HTML.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">A) $\tfrac{1}{2}\,kg$</li>
+      <li class="choice">B) $\tfrac{\sqrt2}{3}\,kg$</li>
+      <li class="choice">C) $\tfrac{1}{\sqrt3}\,kg$</li>
+      <li class="choice">D) $\tfrac{1}{\sqrt2}\,kg$</li>
+      <li class="choice">E) $\sqrt3\,kg$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>In equilibrio sul piano liscio: la tensione bilancia la componente del peso lungo il piano.</li>
+          <li>$$T = mg\sin 30^\circ = 1\cdot g\cdot \tfrac12 = \tfrac{g}{2}$$</li>
+          <li>Il peso del carico appeso $m_B$ vale $m_B g$ ed è uguale alla tensione: $$m_B g = \tfrac{g}{2} \Rightarrow m_B=\tfrac12\,kg$$</li>
+        </ol>
+        <div class="answer">Risposta: A) $\tfrac{1}{2}\,kg$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="6">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 6</h2>
+      <div class="timerbox">
+        <div class="time" data-time="6">02:00</div>
+        <button class="tbtn start" onclick="startTimer('6')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('6')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('6')">Reset</button>
+      </div>
+    </div>
+
+    <p>Le forze elastiche di due molle, allungate di $x_1$ e $x_2$ rispettivamente, hanno la stessa intensità. Se $\frac{x_1}{x_2}=\frac{2}{3}$ quanto vale il rapporto $\frac{k_1}{k_2}$ delle costanti elastiche?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) $1/2$</li>
+      <li class="choice">(B) $3/2$</li>
+      <li class="choice">(C) $1/4$</li>
+      <li class="choice">(D) $2/3$</li>
+      <li class="choice">(E) $4/3$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Hooke: $F=kx$. Stessa forza: $k_1 x_1 = k_2 x_2$.</li>
+          <li>$$\frac{k_1}{k_2}=\frac{x_2}{x_1}=\frac{3}{2}$$</li>
+        </ol>
+        <div class="answer">Risposta: (B) $3/2$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="7">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 7</h2>
+      <div class="timerbox">
+        <div class="time" data-time="7">02:00</div>
+        <button class="tbtn start" onclick="startTimer('7')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('7')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('7')">Reset</button>
+      </div>
+    </div>
+
+    <p>Con riferimento al sistema illustrato in figura, determinare le tensioni $T_A$ e $T_B$ del filo (supposto di massa trascurabile), durante il moto di A e B in assenza di attriti:</p>
+
+    <figure class="figure">
+      <img src="es7.png" alt="Figura esercizio 7" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es7.png</strong> nella stessa cartella dell’HTML.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">A) $T_A=T_B=\frac{2}{3}mg$</li>
+      <li class="choice">B) $T_A=T_B=mg$</li>
+      <li class="choice">C) $T_A=mg$ e $T_B=2mg$</li>
+      <li class="choice">D) non determinabili perché occorre conoscere posizione e velocità iniziali di A</li>
+      <li class="choice">E) non determinabili perché occorre conoscere la lunghezza del filo</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Fune ideale → stessa tensione: $T_A=T_B=T$.</li>
+          <li>Per il blocco sul piano: $T=ma$.</li>
+          <li>Per il blocco appeso $2m$: $2mg - T = 2m a$.</li>
+          <li>Sostituisco $T=ma$: $$2mg - ma = 2ma \Rightarrow 2g=3a \Rightarrow a=\frac{2}{3}g$$</li>
+          <li>Allora $$T=ma = m\cdot \frac{2}{3}g=\frac{2}{3}mg$$</li>
+        </ol>
+        <div class="answer">Risposta: A) $T_A=T_B=\frac{2}{3}mg$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="8">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 8</h2>
+      <div class="timerbox">
+        <div class="time" data-time="8">02:00</div>
+        <button class="tbtn start" onclick="startTimer('8')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('8')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('8')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo inizialmente fermo nell’origine dell’asse $x$ viene sottoposto ad una accelerazione costante pari a $2\,m/s^2$ per un intervallo di tempo pari a $10\,s$. Al termine di tale intervallo l’accelerazione precedente viene sostituita da un’altra, di verso opposto e di modulo pari a $1\,m/s^2$. Dopo quanto tempo l’oggetto torna nell’origine?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) dopo un tempo maggiore di $20\,s$ dalla sua partenza dall’origine</li>
+      <li class="choice">(B) dopo esattamente $20\,s$ dalla sua partenza dall’origine</li>
+      <li class="choice">(C) dopo meno di $20\,s$ dalla sua partenza dall’origine</li>
+      <li class="choice">(D) non ritorna nell’origine perché l’accelerazione nella seconda parte è inferiore in modulo a quella della prima</li>
+      <li class="choice">(E) non è possibile rispondere con i dati forniti</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Fase 1 ($a_1=2$, $t_1=10$): $$x_1=\tfrac12 a_1 t_1^2=\tfrac12\cdot2\cdot100=100\,m,\quad v_1=a_1 t_1=20\,m/s$$</li>
+          <li>Fase 2: $a_2=-1\,m/s^2$, partendo con $v_1=20$ da $x_1=100$.</li>
+          <li>Serve $x_2=-100$: $$x_2=v_1 t + \tfrac12 a_2 t^2 = 20t - \tfrac12 t^2 = -100$$</li>
+          <li>$$t^2 - 40t - 200=0 \Rightarrow t=20+10\sqrt6 \approx 44.5\,s$$</li>
+          <li>Tempo totale $\approx 10+44.5=54.5\,s$ quindi &gt; $20\,s$.</li>
+        </ol>
+        <div class="answer">Risposta: (A)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="9">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 9</h2>
+      <div class="timerbox">
+        <div class="time" data-time="9">02:00</div>
+        <button class="tbtn start" onclick="startTimer('9')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('9')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('9')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo è sottoposto a due forze $\vec F_1$ e $\vec F_2$ di moduli $F_1=5\,N$ e $F_2=2\,N$, che formano tra loro un angolo $\theta=60^\circ$. Quanto vale il modulo della forza risultante $F_T$?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) $30\,N$</li>
+      <li class="choice">(B) Non ci sono dati a sufficienza per rispondere</li>
+      <li class="choice">(C) $7\,N$</li>
+      <li class="choice">(D) poco più di $6\,N$</li>
+      <li class="choice">(E) circa $5.5\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Uso il teorema del coseno per la somma vettoriale: $$F_T=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\theta}$$</li>
+          <li>$$F_T=\sqrt{25+4+2\cdot5\cdot2\cdot\cos 60^\circ}=\sqrt{29+10}=\sqrt{39}\approx 6.25\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (D) poco più di $6\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="10">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 10</h2>
+      <div class="timerbox">
+        <div class="time" data-time="10">02:00</div>
+        <button class="tbtn start" onclick="startTimer('10')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('10')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('10')">Reset</button>
+      </div>
+    </div>
+
+    <p>In un moto circolare, conoscendo velocità angolare e raggio:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) Nessuna delle altre risposte è corretta</li>
+      <li class="choice">(b) Si può calcolare la forza centripeta</li>
+      <li class="choice">(c) È possibile calcolare l’accelerazione tangenziale, se si conoscono anche la massa e l’accelerazione centripeta</li>
+      <li class="choice">(d) È possibile calcolare la velocità tangenziale</li>
+      <li class="choice">(e) È possibile calcolare l’accelerazione tangenziale, se si conosce anche la massa</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Con $\omega$ e $r$ posso calcolare la velocità tangenziale: $$v=\omega r$$</li>
+          <li>La forza centripeta richiede la massa: $F_c=m\omega^2 r$ → non basta.</li>
+          <li>L’accelerazione tangenziale richiede $\alpha$ (accelerazione angolare), non data.</li>
+        </ol>
+        <div class="answer">Risposta: (d)</div>
+      </div>
+    </details>
+  </div>
+
+   <!-- ESERCIZI 11–20 -->
+
+  <div class="card" data-ex="11">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 11</h2>
+      <div class="timerbox">
+        <div class="time" data-time="11">02:00</div>
+        <button class="tbtn start" onclick="startTimer('11')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('11')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('11')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un getto d’acqua esce orizzontalmente con una velocità di $10\,m/s$ da un foro situato a $5$ metri d’altezza dal suolo. A che distanza dal piede della verticale il getto raggiunge il suolo?</p>
+
+    <figure class="figure">
+      <img src="es11.png" alt="Figura esercizio 11" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es11.png</strong> nella stessa cartella dell’HTML.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">A) Circa $3\,m$</li>
+      <li class="choice">B) Circa $5\,m$</li>
+      <li class="choice">C) Circa $10\,m$</li>
+      <li class="choice">D) Circa $12\,m$</li>
+      <li class="choice">E) Circa $15\,m$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Caduta verticale: tempo di volo $$t=\sqrt{\frac{2h}{g}}=\sqrt{\frac{2\cdot 5}{9.8}}\approx 1.01\,s$$</li>
+          <li>Orizzontale: $$x=v t \approx 10\cdot 1.01 \approx 10\,m$$</li>
+        </ol>
+        <div class="answer">Risposta: C) circa $10\,m$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="12">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 12</h2>
+      <div class="timerbox">
+        <div class="time" data-time="12">02:00</div>
+        <button class="tbtn start" onclick="startTimer('12')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('12')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('12')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un’asta rettilinea e rigida AB è incernierata in A a un punto fisso intorno al quale è libera di ruotare senza attrito ed è mantenuta in posizione orizzontale da un cavo d’acciaio verticale collegato a essa in B. L’asta ha un peso trascurabile ma nel suo punto medio è appoggiato un carico puntiforme. Se si sposta questo carico e lo si colloca più vicino a B, a tre quarti dell’asta, come si modifica la tensione nel cavo rispetto alla situazione precedente?</p>
+
+    <ul class="choices">
+      <li class="choice">A) Aumenta del 50%</li>
+      <li class="choice">B) Diminuisce del 25%</li>
+      <li class="choice">C) Resta inalterata</li>
+      <li class="choice">D) Raddoppia</li>
+      <li class="choice">E) Aumenta del 15%</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Equilibrio dei momenti rispetto ad A (così elimino la reazione del perno).</li>
+          <li>Prima: carico al centro ($L/2$). Momenti: $$T\cdot L = W\cdot \frac{L}{2} \Rightarrow T=\frac{W}{2}$$</li>
+          <li>Dopo: carico a $3/4 L$. $$T'\cdot L = W\cdot \frac{3}{4}L \Rightarrow T'=\frac{3}{4}W$$</li>
+          <li>Variazione: $$\frac{T'}{T}=\frac{(3/4)W}{(1/2)W}=\frac{3}{2} \Rightarrow +50\%$$</li>
+        </ol>
+        <div class="answer">Risposta: A) aumenta del 50%</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="13">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 13</h2>
+      <div class="timerbox">
+        <div class="time" data-time="13">02:00</div>
+        <button class="tbtn start" onclick="startTimer('13')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('13')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('13')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo parte da fermo dalla cima di un piano inclinato liscio di lunghezza $L=2.5\,m$ e angolo al vertice $\theta=30^\circ$. Considerando $g=10\,m/s^2$, il tempo $t$ impiegato dal corpo a raggiungere la base del piano vale:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) $t=3\,s$</li>
+      <li class="choice">(b) non posso stabilirlo se non conosco la massa del corpo</li>
+      <li class="choice">(c) $t=2\,s$</li>
+      <li class="choice">(d) $t=4\,s$</li>
+      <li class="choice">(e) $t=1\,s$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Accelerazione lungo piano liscio: $$a=g\sin 30^\circ = 10\cdot \tfrac12 = 5\,m/s^2$$</li>
+          <li>Spazio: $$L=\tfrac12 a t^2 \Rightarrow 2.5=\tfrac12\cdot 5\, t^2 \Rightarrow 2.5=2.5 t^2 \Rightarrow t=1\,s$$</li>
+        </ol>
+        <div class="answer">Risposta: (e) $t=1\,s$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="14">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 14</h2>
+      <div class="timerbox">
+        <div class="time" data-time="14">02:00</div>
+        <button class="tbtn start" onclick="startTimer('14')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('14')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('14')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo di massa $m$, sottoposto all’azione di una forza $F$, si muove con accelerazione uguale ad $a$. Se, mantenendo costante la forza, dimezziamo la massa $m$, l’accelerazione del sistema:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) raddoppia</li>
+      <li class="choice">(b) non si può dire nulla sull’accelerazione del sistema perché dipende dal valore di $m$</li>
+      <li class="choice">(c) si dimezza</li>
+      <li class="choice">(d) non si può dire nulla sull’accelerazione del sistema perché dipende dal valore di $F$</li>
+      <li class="choice">(e) rimane costante</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>II Newton: $a=\frac{F}{m}$.</li>
+          <li>Se $m$ dimezza: $$a'=\frac{F}{m/2}=2\frac{F}{m}=2a$$</li>
+        </ol>
+        <div class="answer">Risposta: (a) raddoppia</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="15">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 15</h2>
+      <div class="timerbox">
+        <div class="time" data-time="15">02:00</div>
+        <button class="tbtn start" onclick="startTimer('15')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('15')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('15')">Reset</button>
+      </div>
+    </div>
+
+    <p>Le forze elastiche di due molle, allungate di $x_1$ e $x_2$ rispettivamente, hanno la stessa intensità. Se $\frac{x_1}{x_2}=\frac{2}{3}$ quanto vale il rapporto $\frac{k_1}{k_2}$ delle costanti elastiche?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) $4/3$</li>
+      <li class="choice">(B) $1/4$</li>
+      <li class="choice">(C) $1/2$</li>
+      <li class="choice">(D) $2/3$</li>
+      <li class="choice">(E) $3/2$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Uguale forza elastica: $k_1 x_1 = k_2 x_2$.</li>
+          <li>$$\frac{k_1}{k_2}=\frac{x_2}{x_1}=\frac{3}{2}$$</li>
+        </ol>
+        <div class="answer">Risposta: (E) $3/2$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="16">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 16</h2>
+      <div class="timerbox">
+        <div class="time" data-time="16">02:00</div>
+        <button class="tbtn start" onclick="startTimer('16')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('16')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('16')">Reset</button>
+      </div>
+    </div>
+
+    <p>Sia data una forza $\vec F$ in un piano cartesiano $(x,y)$, che forma un angolo pari a $45^\circ$ con l’asse $x$. Cosa accade alla componente della forza lungo l’asse $y$, $F_y$, se l’angolo aumenta a $60^\circ$?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) Nessuna delle altre risposte è corretta</li>
+      <li class="choice">(b) diminuisce</li>
+      <li class="choice">(c) rimane invariata</li>
+      <li class="choice">(d) non è possibile rispondere poiché non è noto il modulo di $\vec F$</li>
+      <li class="choice">(e) aumenta</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>$F_y = F\sin\theta$.</li>
+          <li>$\sin 60^\circ &gt; \sin 45^\circ$ → a parità di $F$, $F_y$ aumenta.</li>
+        </ol>
+        <div class="answer">Risposta: (e) aumenta</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="17">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 17</h2>
+      <div class="timerbox">
+        <div class="time" data-time="17">02:00</div>
+        <button class="tbtn start" onclick="startTimer('17')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('17')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('17')">Reset</button>
+      </div>
+    </div>
+
+    <p>Due maratoneti corrono lungo lo stesso sentiero nello stesso senso di marcia con velocità $30\,m/s$ e $40\,m/s$ rispettivamente. La velocità del primo corridore rispetto al secondo sarà pari a:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) nessuna delle altre risposte è corretta</li>
+      <li class="choice">(b) $10\,m/s$</li>
+      <li class="choice">(c) $-10\,m/s$</li>
+      <li class="choice">(d) $20\,m/s$</li>
+      <li class="choice">(e) nulla</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Velocità relativa: $$v_{1/2}=v_1-v_2=30-40=-10\,m/s$$</li>
+        </ol>
+        <div class="answer">Risposta: (c) $-10\,m/s$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="18">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 18</h2>
+      <div class="timerbox">
+        <div class="time" data-time="18">02:00</div>
+        <button class="tbtn start" onclick="startTimer('18')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('18')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('18')">Reset</button>
+      </div>
+    </div>
+
+    <p>Se ad un corpo libero di muoversi vengono applicate due forze $\vec F_1$ e $\vec F_2$, perpendicolari tra di loro e aventi moduli pari a $F_1=2\,N$ e $F_2=2\sqrt3\,N$, quale tra le seguenti affermazioni risulta essere vera?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) il corpo rimane in quiete</li>
+      <li class="choice">(b) il corpo è soggetto ad una forza avente modulo pari a $4\,N$</li>
+      <li class="choice">(c) il corpo si muove lungo la direzione di $\vec F_2$</li>
+      <li class="choice">(d) il corpo si muove lungo la direzione di $\vec F_1$</li>
+      <li class="choice">(e) il corpo è soggetto ad una forza avente modulo pari a $4\sqrt2\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Risultante di due vettori perpendicolari: $$F=\sqrt{F_1^2+F_2^2}=\sqrt{(2)^2+(2\sqrt3)^2}=\sqrt{4+12}=4\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (b) $4\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="19">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 19</h2>
+      <div class="timerbox">
+        <div class="time" data-time="19">02:00</div>
+        <button class="tbtn start" onclick="startTimer('19')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('19')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('19')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo di massa $10\,kg$, inizialmente fermo, si sposta di $10\,m$ con accelerazione costante in un tempo pari a $10\,s$. Qual è l’intensità della forza agente su di esso?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) $1\,N$</li>
+      <li class="choice">(B) $2\,N$</li>
+      <li class="choice">(C) $4\,N$</li>
+      <li class="choice">(D) $0.1\,N$</li>
+      <li class="choice">(E) $0.2\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Come nell’esercizio 3: $$a=\frac{2s}{t^2}=\frac{20}{100}=0.2$$</li>
+          <li>$$F=ma=10\cdot 0.2=2\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (B) $2\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="20">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 20</h2>
+      <div class="timerbox">
+        <div class="time" data-time="20">02:00</div>
+        <button class="tbtn start" onclick="startTimer('20')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('20')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('20')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo è sottoposto a due forze $\vec F_1$ e $\vec F_2$ di moduli $F_1=5\,N$ e $F_2=2\,N$, che formano tra loro un angolo $\theta=60^\circ$. Quanto vale il modulo della forza risultante $F_T$?</p>
+
+    <ul class="choices">
+      <li class="choice">(A) circa $5.5\,N$</li>
+      <li class="choice">(B) poco più di $6\,N$</li>
+      <li class="choice">(C) $30\,N$</li>
+      <li class="choice">(D) $7\,N$</li>
+      <li class="choice">(E) Non ci sono dati a sufficienza per rispondere</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Come nell’esercizio 9: $$F_T=\sqrt{25+4+2\cdot 5\cdot 2\cdot \cos60^\circ}=\sqrt{39}\approx 6.25\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (B) poco più di $6\,N$</div>
+      </div>
+    </details>
+  </div>
+	  <!-- ===================== ESERCIZI 21–38 ===================== -->
+
+  <div class="card" data-ex="21">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 21</h2>
+      <div class="timerbox">
+        <div class="time" data-time="21">02:00</div>
+        <button class="tbtn start" onclick="startTimer('21')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('21')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('21')">Reset</button>
+      </div>
+    </div>
+
+    <p>Una massa $m=0.1\,kg$ è attaccata a una fune con l’altro estremo fisso in $O$. La massa descrive un moto circolare uniforme in un piano orizzontale (assenza di attrito) con velocità $v=10\,m/s$ e raggio $r=0.5\,m$. Quanto vale la tensione $T$ della fune?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) $T=0.5\,N$</li>
+      <li class="choice">(b) $T=20\,N$</li>
+      <li class="choice">(c) $T=2\,N$</li>
+      <li class="choice">(d) $T=5\,N$</li>
+      <li class="choice">(e) $T=10\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Nel moto circolare uniforme serve la forza centripeta: $$T= m\frac{v^2}{r}$$</li>
+          <li>$$T=0.1\cdot \frac{10^2}{0.5}=0.1\cdot 200=20\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (b) $20\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="22">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 22</h2>
+      <div class="timerbox">
+        <div class="time" data-time="22">02:00</div>
+        <button class="tbtn start" onclick="startTimer('22')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('22')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('22')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo è appoggiato sopra un piano inclinato avente base $b=4\,m$. Sapendo che il coefficiente di attrito è $\mu=0.3$, quale valore massimo può assumere l’altezza $h$ senza che il corpo scivoli verso il basso?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) $h=5.3\,m$</li>
+      <li class="choice">(b) $h=7.5\,m$</li>
+      <li class="choice">(c) $h=3\,m$</li>
+      <li class="choice">(d) $h=4.75\,m$</li>
+      <li class="choice">(e) $h=15\,m$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <p class="muted">Nota: le opzioni nel PDF sono poco nitide; qui sono riportate come da lettura migliore possibile. Se vuoi, incollami le opzioni originali e le correggo al 100%.</p>
+        <ol class="steps">
+          <li>Condizione di equilibrio su piano inclinato con attrito: $$mg\sin\alpha \le \mu mg\cos\alpha \Rightarrow \tan\alpha \le \mu$$</li>
+          <li>Geometria del piano: $$\tan\alpha=\frac{h}{b}$$ quindi $$\frac{h}{4}\le 0.3 \Rightarrow h \le 1.2\,m$$</li>
+          <li>Quindi, se le opzioni sopra non includono $1.2\,m$, c’è da verificare la figura/dati nel testo originale.</li>
+        </ol>
+        <div class="answer">Da verificare con testo/figura originale (serve conferma opzioni del PDF).</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="23">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 23</h2>
+      <div class="timerbox">
+        <div class="time" data-time="23">02:00</div>
+        <button class="tbtn start" onclick="startTimer('23')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('23')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('23')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un uomo dà un calcio a una bottiglia ai suoi piedi. La forza esercitata dalla bottiglia sull’uomo è:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) uguale (in modulo) alla forza esercitata dall’uomo sulla bottiglia</li>
+      <li class="choice">(b) maggiore della forza esercitata dall’uomo sulla bottiglia</li>
+      <li class="choice">(c) minore della forza esercitata dall’uomo sulla bottiglia</li>
+      <li class="choice">(d) di intensità dipendente dalla direzione del calcio</li>
+      <li class="choice">(e) nulla</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>III principio di Newton: azione e reazione hanno stesso modulo e verso opposto, su corpi diversi.</li>
+        </ol>
+        <div class="answer">Risposta: (a)</div>
+      </div>
+    </details>
+  </div>
+
+   <div class="card" data-ex="24">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 24</h2>
+      <div class="timerbox">
+        <div class="time" data-time="24">02:00</div>
+        <button class="tbtn start" onclick="startTimer('24')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('24')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('24')">Reset</button>
+      </div>
+    </div>
+
+    <p>Una leva è incernierata in un punto distante $1/3$ della sua lunghezza da un estremo. Indicando con $F_1$ e $F_2$ le due forze agenti, perpendicolari alla leva, sui due estremi ($F_1$ sul braccio più corto e $F_2$ sul più lungo), la leva è in equilibrio quando il rapporto $F_1/F_2$ vale:</p>
+
+    <ul class="choices">
+      <li class="choice">A) $1/3$</li>
+      <li class="choice">B) $3/2$</li>
+      <li class="choice">C) $1$</li>
+      <li class="choice">D) $2$</li>
+      <li class="choice">E) $3$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Il fulcro è a $1/3$ della lunghezza da un estremo: quindi i bracci sono $L/3$ (corto) e $2L/3$ (lungo).</li>
+          <li>Equilibrio dei momenti rispetto al fulcro:
+            $$F_1\cdot \frac{L}{3} = F_2\cdot \frac{2L}{3}$$
+          </li>
+          <li>Semplifico per $L/3$:
+            $$F_1 = 2F_2 \Rightarrow \frac{F_1}{F_2}=2$$
+          </li>
+        </ol>
+        <div class="answer">Risposta: D) $2$</div>
+      </div>
+    </details>
+  </div>
+
+
+    <div class="card" data-ex="25">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 25</h2>
+      <div class="timerbox">
+        <div class="time" data-time="25">02:00</div>
+        <button class="tbtn start" onclick="startTimer('25')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('25')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('25')">Reset</button>
+      </div>
+    </div>
+
+    <p>Sommando due forze applicate allo stesso punto, di intensità $1\,N$ e $2\,N$, con le rette di applicazione inclinate di un angolo $\pi/3$, si ottiene una forza di intensità pari a:</p>
+
+    <ul class="choices">
+      <li class="choice">A) $3\,N$</li>
+      <li class="choice">B) $\sqrt5\,N$</li>
+      <li class="choice">C) $5\,N$</li>
+      <li class="choice">D) $7\,N$</li>
+      <li class="choice">E) $\sqrt7\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Somma vettoriale (teorema del coseno):
+            $$F=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\theta}$$
+          </li>
+          <li>Con $F_1=1$, $F_2=2$, $\theta=\pi/3$ e $\cos(\pi/3)=1/2$:
+            $$F=\sqrt{1^2+2^2+2\cdot1\cdot2\cdot\frac12}=\sqrt{1+4+2}=\sqrt7\ \text{N}$$
+          </li>
+        </ol>
+        <div class="answer">Risposta: E) $\sqrt7\,N$</div>
+      </div>
+    </details>
+  </div>
+
+
+  <div class="card" data-ex="26">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 26</h2>
+      <div class="timerbox">
+        <div class="time" data-time="26">02:00</div>
+        <button class="tbtn start" onclick="startTimer('26')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('26')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('26')">Reset</button>
+      </div>
+    </div>
+
+    <p>Una forza si dice elastica quando:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) è di richiamo, cioè tende a ridurre la deformazione, ed è costante al variare della deformazione</li>
+      <li class="choice">(b) aumenta decisamente all’aumentare della deformazione</li>
+      <li class="choice">(c) è di richiamo ed è proporzionale alla deformazione</li>
+      <li class="choice">(d) nessuna delle precedenti risposte è corretta</li>
+      <li class="choice">(e) [eventuale quinta opzione nel PDF: se presente, incollamela e la aggiungo]</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Per una molla ideale: $$F=kx$$ → forza di richiamo e proporzionale allo spostamento (deformazione).</li>
+        </ol>
+        <div class="answer">Risposta: (c)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="27">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 27</h2>
+      <div class="timerbox">
+        <div class="time" data-time="27">02:00</div>
+        <button class="tbtn start" onclick="startTimer('27')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('27')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('27')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un corpo di massa $m$ è appeso a una molla ideale e sulla Terra si osserva un allungamento $x$. Se viene trasportato su un altro pianeta, l’allungamento diventa $x/2$. Quale affermazione è corretta?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) $g$ sul pianeta è il doppio di quello terrestre</li>
+      <li class="choice">(b) $g$ sul pianeta è la metà di quello terrestre</li>
+      <li class="choice">(c) $g$ sul pianeta è uguale a quello terrestre</li>
+      <li class="choice">(d) il peso sul pianeta è uguale al peso terrestre</li>
+      <li class="choice">(e) non si può stabilire</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>In equilibrio: $kx=mg$.</li>
+          <li>Se $x$ dimezza: $$k\frac{x}{2}=mg' \Rightarrow g'=\frac{g}{2}$$</li>
+        </ol>
+        <div class="answer">Risposta: (b)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="28">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 28</h2>
+      <div class="timerbox">
+        <div class="time" data-time="28">02:00</div>
+        <button class="tbtn start" onclick="startTimer('28')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('28')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('28')">Reset</button>
+      </div>
+    </div>
+
+    <p>Una bambina trascina una slitta sulla neve mediante una fune ideale applicando una forza $F$ (come in figura). Si indichi quale affermazione è corretta.</p>
+
+    <figure class="figure">
+      <img src="es28.png" alt="Figura esercizio 28" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es28.png</strong>.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">(a) Se la slitta si muove con velocità costante, allora $F$ è uguale all’attrito</li>
+      <li class="choice">(b) Se la slitta accelera, allora $F$ è uguale all’attrito</li>
+      <li class="choice">(c) Se la slitta è ferma, allora $F$ è uguale all’attrito dinamico</li>
+      <li class="choice">(d) Se la slitta si muove con velocità costante, allora $F$ è maggiore dell’attrito</li>
+      <li class="choice">(e) Nessuna delle precedenti</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Velocità costante ⇒ $a=0$ ⇒ risultante delle forze nulla.</li>
+          <li>Quindi la componente orizzontale della forza di traino bilancia l’attrito.</li>
+        </ol>
+        <div class="answer">Risposta: (a) (attenzione: in generale è la componente lungo il moto a bilanciare l’attrito)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="29">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 29</h2>
+      <div class="timerbox">
+        <div class="time" data-time="29">02:00</div>
+        <button class="tbtn start" onclick="startTimer('29')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('29')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('29')">Reset</button>
+      </div>
+    </div>
+
+    <p>Riferimento alla figura: una cassa di massa $m=10\,kg$ è su un piano orizzontale senza attrito. Alla cassa è applicata una forza orizzontale $F$ (direzione come in figura). Quale affermazione è corretta?</p>
+
+    <figure class="figure">
+      <img src="es29.png" alt="Figura esercizio 29" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es29.png</strong>.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">(a) Se $F=20\,N$ la cassa si muove verso sinistra con velocità costante</li>
+      <li class="choice">(b) Se $F=20\,N$ la cassa si muove verso destra con accelerazione costante</li>
+      <li class="choice">(c) Se $F=20\,N$ la cassa si muove verso sinistra con accelerazione costante</li>
+      <li class="choice">(d) Se $F=20\,N$ la cassa rimane in quiete</li>
+      <li class="choice">(e) Nessuna delle precedenti</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Piano senza attrito ⇒ lungo l’orizzontale agisce solo $F$.</li>
+          <li>Quindi $a=F/m = 20/10 = 2\,m/s^2$, nel verso di $F$ (come in figura).</li>
+        </ol>
+        <div class="answer">Risposta: quella che dice “accelerazione costante nel verso di $F$” (da verificare col verso in figura)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="30">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 30</h2>
+      <div class="timerbox">
+        <div class="time" data-time="30">02:00</div>
+        <button class="tbtn start" onclick="startTimer('30')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('30')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('30')">Reset</button>
+      </div>
+    </div>
+
+    <p>Due masse $M$ e $M_2$ sono collegate da una fune ideale su carrucola. La massa $M$ si muove su un piano scabro con coefficiente di attrito statico $\mu_s=0.3$. Se $M=10\,kg$, qual è circa il valore minimo di $M_2$ che mette in moto il sistema?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) $M_{2,\min}=30\,kg$</li>
+      <li class="choice">(b) $M_{2,\min}=25\,kg$</li>
+      <li class="choice">(c) $M_{2,\min}=10\,kg$</li>
+      <li class="choice">(d) $M_{2,\min}=20\,kg$</li>
+      <li class="choice">(e) $M_{2,\min}=3\,kg$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Per far partire il moto: peso di $M_2$ deve superare l’attrito statico massimo su $M$.</li>
+          <li>$$F_{attr,\max}=\mu_s N=\mu_s Mg=0.3\cdot 10g=3g$$</li>
+          <li>Condizione minima: $$M_2 g = 3g \Rightarrow M_2=3\,kg$$</li>
+        </ol>
+        <div class="answer">Risposta: (e) $3\,kg$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="31">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 31</h2>
+      <div class="timerbox">
+        <div class="time" data-time="31">02:00</div>
+        <button class="tbtn start" onclick="startTimer('31')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('31')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('31')">Reset</button>
+      </div>
+    </div>
+
+    <p>Riferimento alla figura: una cassa di massa $m$ è su un piano orizzontale senza attrito. Alla cassa è applicata una forza orizzontale $F$. Quale affermazione è corretta?</p>
+
+    <figure class="figure">
+      <img src="es31.png" alt="Figura esercizio 31" onerror="hideBrokenImage(this)">
+      <figcaption>Figura: salva l’immagine come <strong>es31.png</strong>.</figcaption>
+    </figure>
+
+    <ul class="choices">
+      <li class="choice">(a) Se $F=10\,N$ la cassa è in quiete</li>
+      <li class="choice">(b) Se $F=10\,N$ la cassa si muove con velocità costante</li>
+      <li class="choice">(c) Se $F=10\,N$ la cassa accelera (moto uniformemente accelerato)</li>
+      <li class="choice">(d) Se $F=10\,N$ la cassa decelera</li>
+      <li class="choice">(e) Nessuna delle precedenti</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Piano senza attrito: forza risultante $=F$.</li>
+          <li>Quindi $a=F/m$ costante ⇒ moto uniformemente accelerato.</li>
+        </ol>
+        <div class="answer">Risposta: (c)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="32">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 32</h2>
+      <div class="timerbox">
+        <div class="time" data-time="32">02:00</div>
+        <button class="tbtn start" onclick="startTimer('32')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('32')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('32')">Reset</button>
+      </div>
+    </div>
+
+    <p>Una cassa di massa $m=1\,kg$ è in moto con velocità $5\,m/s$ lungo un piano orizzontale scabro. Si osserva che si ferma dopo $5\,m$. Qual è il modulo della forza d’attrito?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) $F_a=1\,N$</li>
+      <li class="choice">(b) $F_a=2.5\,N$</li>
+      <li class="choice">(c) $F_a=5\,N$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Uso $v^2=v_0^2+2as$ con $v=0$, $v_0=5$, $s=5$.</li>
+          <li>$$0=25+2a\cdot 5 \Rightarrow a=-2.5\,m/s^2$$</li>
+          <li>Attrito è la risultante: $$F_a = m|a|=1\cdot 2.5=2.5\,N$$</li>
+        </ol>
+        <div class="answer">Risposta: (b) $2.5\,N$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="33">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 33</h2>
+      <div class="timerbox">
+        <div class="time" data-time="33">02:00</div>
+        <button class="tbtn start" onclick="startTimer('33')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('33')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('33')">Reset</button>
+      </div>
+    </div>
+
+    <p>Quale dei seguenti moti può avvenire (in un sistema inerziale) se la risultante delle forze agenti su un corpo è nulla?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) moto rettilineo con velocità costante</li>
+      <li class="choice">(b) moto rettilineo uniformemente accelerato</li>
+      <li class="choice">(c) moto circolare uniforme</li>
+      <li class="choice">(d) moto parabolico</li>
+      <li class="choice">(e) moto oscillatorio armonico</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Se $\sum \vec F=0$ ⇒ $\vec a=0$ ⇒ velocità costante (modulo e direzione).</li>
+        </ol>
+        <div class="answer">Risposta: (a)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="34">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 34</h2>
+      <div class="timerbox">
+        <div class="time" data-time="34">02:00</div>
+        <button class="tbtn start" onclick="startTimer('34')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('34')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('34')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un’automobile urta uno scatolone. Lo scatolone viene sbalzato fuori strada mentre l’automobile rallenta. La forza esercitata dallo scatolone sull’automobile è:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) maggiore della forza esercitata dall’auto sullo scatolone</li>
+      <li class="choice">(b) minore della forza esercitata dall’auto sullo scatolone</li>
+      <li class="choice">(c) uguale (in modulo) alla forza esercitata dall’auto sullo scatolone</li>
+      <li class="choice">(d) nulla</li>
+      <li class="choice">(e) dipende dalla massa dello scatolone</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>III principio: forze uguali e opposte tra i due corpi.</li>
+        </ol>
+        <div class="answer">Risposta: (c)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="35">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 35</h2>
+      <div class="timerbox">
+        <div class="time" data-time="35">02:00</div>
+        <button class="tbtn start" onclick="startTimer('35')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('35')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('35')">Reset</button>
+      </div>
+    </div>
+
+    <p>Il raggio di Marte è circa la metà di quello terrestre e la massa è circa un decimo di quella della Terra. L’accelerazione di gravità su Marte è:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) circa uguale a quella terrestre</li>
+      <li class="choice">(b) circa il doppio di quella terrestre</li>
+      <li class="choice">(c) circa $2/5$ di quella terrestre</li>
+      <li class="choice">(d) circa $1/10$ di quella terrestre</li>
+      <li class="choice">(e) circa $1/2$ di quella terrestre</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>$$g=\frac{GM}{R^2}$$</li>
+          <li>$$\frac{g_M}{g_T}=\frac{M_M/M_T}{(R_M/R_T)^2}=\frac{1/10}{(1/2)^2}=\frac{1/10}{1/4}=\frac{4}{10}=\frac{2}{5}$$</li>
+        </ol>
+        <div class="answer">Risposta: (c) circa $2/5$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="36">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 36</h2>
+      <div class="timerbox">
+        <div class="time" data-time="36">02:00</div>
+        <button class="tbtn start" onclick="startTimer('36')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('36')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('36')">Reset</button>
+      </div>
+    </div>
+
+    <p>Uno sciatore ha massa $80\,kg$ e mette gli sci verso la cima del pendio. Se il coefficiente di attrito statico è $\mu_s=0.1$, qual è circa l’angolo massimo (in gradi) per cui lo sciatore resta in equilibrio?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) circa $6^\circ$</li>
+      <li class="choice">(b) circa $10^\circ$</li>
+      <li class="choice">(c) circa $30^\circ$</li>
+      <li class="choice">(d) circa $45^\circ$</li>
+      <li class="choice">(e) circa $60^\circ$</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Equilibrio: $\tan\alpha\le \mu_s$ ⇒ $\alpha_{\max}=\arctan(\mu_s)$.</li>
+          <li>$\arctan(0.1)\approx 5.7^\circ$.</li>
+        </ol>
+        <div class="answer">Risposta: (a) circa $6^\circ$</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="37">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 37</h2>
+      <div class="timerbox">
+        <div class="time" data-time="37">02:00</div>
+        <button class="tbtn start" onclick="startTimer('37')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('37')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('37')">Reset</button>
+      </div>
+    </div>
+
+    <p>Una pallina da ping pong cade e si osserva che scende verticalmente con velocità che tende a stabilizzarsi (velocità limite). Su di essa agiscono:</p>
+
+    <ul class="choices">
+      <li class="choice">(a) solo la forza peso</li>
+      <li class="choice">(b) solo l’attrito dell’aria</li>
+      <li class="choice">(c) la forza peso e una forza di attrito dell’aria</li>
+      <li class="choice">(d) la forza peso e la spinta di Archimede, ma non l’attrito</li>
+      <li class="choice">(e) nessuna forza (cade per inerzia)</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>In caduta reale c’è sempre resistenza dell’aria (attrito viscoso).</li>
+          <li>Quando raggiunge velocità limite, la risultante diventa nulla ma le forze restano.</li>
+        </ol>
+        <div class="answer">Risposta: (c)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" data-ex="38">
+    <div class="ex-head">
+      <h2 class="ex-title">Esercizio 38</h2>
+      <div class="timerbox">
+        <div class="time" data-time="38">02:00</div>
+        <button class="tbtn start" onclick="startTimer('38')">Start</button>
+        <button class="tbtn pause" onclick="pauseTimer('38')">Pausa</button>
+        <button class="tbtn reset" onclick="resetTimer('38')">Reset</button>
+      </div>
+    </div>
+
+    <p>Un astronauta è fermo nello spazio (lontano da ogni corpo celeste) e lancia un oggetto. Quale affermazione è corretta?</p>
+
+    <ul class="choices">
+      <li class="choice">(a) dopo il lancio l’astronauta resta fermo</li>
+      <li class="choice">(b) dopo il lancio l’astronauta si muove in verso opposto all’oggetto</li>
+      <li class="choice">(c) dopo il lancio l’oggetto torna indietro</li>
+      <li class="choice">(d) l’astronauta si muove nello stesso verso dell’oggetto</li>
+      <li class="choice">(e) nessuna delle precedenti</li>
+    </ul>
+
+    <details class="solution">
+      <summary>Svolgimento guidato (apri/chiudi)</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>Sistema isolato: quantità di moto totale si conserva.</li>
+          <li>Se l’oggetto acquisisce quantità di moto in un verso, l’astronauta ne acquisisce una uguale e opposta.</li>
+        </ol>
+        <div class="answer">Risposta: (b)</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===================== FINE ESERCIZI 21–38 ===================== -->
+
+  
+
+</section>
+
+</main>
+</body>
+</html>
+
